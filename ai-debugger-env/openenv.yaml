@@ -1,0 +1,56 @@
+name: ai-debugger-env
+description: OpenEnv for AI code debugging - identify bugs, suggest fixes, rewrite code
+version: 1.0.0
+
+action_schema:
+  type: object
+  properties:
+    type:
+      type: string
+      enum: [identify_bug, locate_line, suggest_fix, rewrite_code, run_test]
+    bug_type:
+      type: string
+    line_number:
+      type: integer
+    explanation:
+      type: string
+    fixed_code:
+      type: string
+    test_result:
+      type: string
+
+observation_schema:
+  type: object
+  properties:
+    task_id:
+      type: string
+      enum: [easy, medium, hard]
+    buggy_code:
+      type: string
+    error_message:
+      type: string
+    expected_output:
+      type: string
+    history:
+      type: array
+    current_step:
+      type: integer
+
+reward:
+  range: [-2.0, 5.0]
+  description: |
+    Dense rewards:
+    +1.0: correct bug_type
+    +0.5: good explanation
+    +1.0: plausible fix
+    +2.0: perfect final score
+    -0.2: per step
+    -1.0: invalid action
+
+tasks:
+  - id: easy
+    name: Syntax Error Detection
+  - id: medium
+    name: Off-by-One Fix
+  - id: hard
+    name: Recursion Fix

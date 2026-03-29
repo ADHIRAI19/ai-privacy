@@ -1,0 +1,9 @@
+name: pdlp-env
+description: AI Privacy & Data Leak Prevention Environment
+version: 1.0
+entrypoint: env.pdlp_env:PDLPEnv
+tasks:
+  - easy
+  - medium  
+  - hard
+
